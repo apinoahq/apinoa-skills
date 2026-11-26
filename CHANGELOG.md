@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.24
+
+- `apinoa-social`: the ad libraries of TikTok (`ads`, `ad`, `advertisers`), LinkedIn (`ads`, `ad`) and the Google Ads Transparency Center (`google-ads`: `profiles`, `profile`, `ads`, `ad`), beside Meta's.
+
 ## 0.1.23
 
 - `apinoa-social`: Reddit's newest comments of a community (`comments?community=`), comment search (`comments?query=`), posts by linked site (`posts?domain=`), related posts and crossposts (`posts?relatedTo=`), media search (`type=media`), the front page (`sort=best`), several communities joined by `+`, the community and profile directories (`groups?type=`, `profiles?type=`), the communities a user moderates, and a community's widgets and wiki (`group?include=`).

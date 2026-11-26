@@ -1,7 +1,7 @@
 # apinoa skills and Claude Code plugin
 
 Agent skills for [apinoa](https://apinoa.com): product data from Amazon, Walmart, Shopify stores, AliExpress
-and TikTok Shop; posts, profiles and comments from TikTok, Instagram, YouTube, Reddit, X, Threads, LinkedIn and Facebook (Pages and the Ad Library);
+and TikTok Shop; posts, profiles and comments from TikTok, Instagram, YouTube, Reddit, X, Threads, LinkedIn and Facebook, and the Meta, TikTok, LinkedIn and Google ad libraries;
 search results from Google, Bing, Naver, Baidu, Yandex and more; the answers ChatGPT, Gemini, Copilot, Google AI
 Overviews, Google AI Mode and Naver give to a prompt; and what a company's website runs on. Each comes back as normalized JSON from one API with one
 key, so a coding agent calls it instead of writing and maintaining a scraper. Failed calls are not billed.
