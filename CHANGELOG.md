@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.28
+
+- `apinoa-social`: Xiaohongshu (RedNote): `profile`, `post` and `posts` (the explore feed).
+
 ## 0.1.27
 
 - `apinoa-serp`: Google place `reviews`, five per order (`relevant`, `newest`, `highest`, `lowest`).

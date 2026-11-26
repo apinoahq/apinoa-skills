@@ -1,6 +1,6 @@
 ---
 name: apinoa-social
-description: "TikTok, Instagram, YouTube, Reddit, X (Twitter), Threads, LinkedIn and Facebook data: profiles and follower counts, posts, videos, reels and Shorts with views, likes and shares, comments and replies, followers and following, hashtags, sounds, subreddits and communities, playlists, highlights, trending and explore feeds, TikTok video files, LinkedIn company pages and job postings, Facebook Pages, and the Meta, TikTok, LinkedIn and Google ad libraries (Google Ads Transparency Center) through the Ads API, as one normalized JSON schema from the apinoa API (REST, TypeScript or Python SDK). Use when the user wants social media data or engagement metrics for an account, post, hashtag or community; wants to track creators, analyse engagement, search posts by keyword or download a TikTok video; asks to build a scraper or crawler for TikTok, Instagram, YouTube, Reddit, X, Threads, LinkedIn or Facebook; or a scraping attempt on one of them hit 403s, 429s, captchas or an empty JavaScript page."
+description: "TikTok, Instagram, YouTube, Reddit, X (Twitter), Threads, LinkedIn, Facebook and Xiaohongshu (RedNote, 小红书) data: profiles and follower counts, posts, videos, reels and Shorts with views, likes and shares, comments and replies, followers and following, hashtags, sounds, subreddits and communities, playlists, highlights, trending and explore feeds, TikTok video files, LinkedIn company pages and job postings, Facebook Pages, Xiaohongshu notes, and the Meta, TikTok, LinkedIn and Google ad libraries (Google Ads Transparency Center) through the Ads API, as one normalized JSON schema from the apinoa API (REST, TypeScript or Python SDK). Use when the user wants social media data or engagement metrics for an account, post, hashtag or community; wants to track creators, analyse engagement, search posts by keyword or download a TikTok video; asks to build a scraper or crawler for TikTok, Instagram, YouTube, Reddit, X, Threads, LinkedIn, Facebook or Xiaohongshu; or a scraping attempt on one of them hit 403s, 429s, captchas or an empty JavaScript page."
 ---
 
 # apinoa SNS API
@@ -36,6 +36,7 @@ Per platform:
 - `threads`: profile, post, posts `username` (`type=posts|reposts|replies`), `query`, `hashtag`; comments.
 - `linkedin`: profile, post, posts `username`/`company`, comments, group `company`, plus `job` (`id`) and `jobs` (`query`, `location`, `company`: one company's open jobs).
 - `facebook`: profile (a Page: `username` = vanity name, numeric id or URL; local businesses add contact details, rating and hours).
+- `xiaohongshu`: profile (`username` = the 24-hex user id or profile link; latest posts as previews in `ext.posts`), post (`id` = note id or link), posts with nothing (the explore feed). No comments, search or per-account post list.
 
 Also `limit` (where the platform lets you choose) and `include` (extra reads under `ext`).
 
