@@ -33,6 +33,7 @@ Inputs:
 
 - `prompt` (required): the question as a person would type it. `country`: the market it is asked from.
 - `language`: answer language (Google engines). Others answer in the prompt's language; Naver AI Tab answers in Korean.
+- `near` (Google AI Overviews, Google AI Mode, ChatGPT, Gemini, Meta AI): a city or state in that country to ask from (`"Austin, Texas"`, `"Texas"`). The answer names it in `ext.location`; a follow-up stays where its conversation began. `429 LOCATION_UNAVAILABLE`: that place cannot be asked from right now; retry, or name a nearby city or the state.
 - `conversation`: an earlier answer's `conversation.id`, to ask a follow-up.
 - `photos`: up to four https or `data:image/...;base64,` URLs (ChatGPT).
 - `include=page`: also return the answer as a self-contained HTML page in `page`.

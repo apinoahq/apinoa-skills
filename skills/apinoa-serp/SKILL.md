@@ -34,7 +34,7 @@ Inputs, one name per meaning:
 
 - `search`: `q` (operators included), `type` (`web` default, `news`, `images`, `videos`; `image` + an `image` URL = reverse-image search on Google, Bing, Baidu, Yandex), `country`, `lang`, `device` (`desktop`/`mobile`), `timeRange` (`hour`..`year`), `safe`, `limit`, `cursor`.
 - `suggestions`: `q`. `places`: `q`, `near` (place name) or `location` (`lat,lng`). `place`: `id` from `places`, or `url`. Place `reviews`: `place`, `sort`, `limit`.
-- Google Shopping: `query`, `priceMin`, `priceMax`, `include=facets`, `facets`, `region`; `product` `id` or `url` (`include=offers`).
+- Google Shopping: `query`, `priceMin`, `priceMax`, `include=facets`, `facets`, `region`, `near` (a city or state in `region`: local prices and nearby stock) or `uule`; `product` `id` or `url` (`include=offers`).
 - App stores: `search` `q`; `app`/`reviews` `id` (`com.strava`, `426826309`) or `url`.
 - Google Trends: `explore` `terms` (up to five, comma-separated), `country` (absent = worldwide), `timeRange`; `trending` `country` (required), `window` (`4h` `24h` `48h` `7d`).
 

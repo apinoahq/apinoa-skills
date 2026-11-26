@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.26
+
+- `apinoa-answers`: `near` asks Google AI Overviews, Google AI Mode, ChatGPT, Gemini and Meta AI from a city or state; the answer names it in `ext.location`. New error `LOCATION_UNAVAILABLE`.
+- `apinoa-serp`: Google Shopping takes `near` or `uule`.
+
 ## 0.1.25
 
 - `apinoa-social`: the ad libraries moved to the Ads API, with endpoints of their own (`meta-ads`, `tiktok-ads`, `linkedin-ads`, `google-ads`) and one ad schema. `facebook/ads`, `tiktok/ads|ad|advertisers` and `linkedin/ads|ad` are gone; `google-ads/profiles|profile` are now `advertisers|advertiser`.
