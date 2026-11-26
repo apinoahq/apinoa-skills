@@ -1,6 +1,6 @@
 ---
 name: apinoa-social
-description: "TikTok, Instagram, YouTube, Reddit, X (Twitter), Threads, LinkedIn and Facebook data: profiles and follower counts, posts, videos, reels and Shorts with views, likes and shares, comments and replies, followers and following, hashtags, sounds, subreddits and communities, playlists, highlights, trending and explore feeds, TikTok video files, LinkedIn company pages and job postings, Facebook Pages, and the Meta, TikTok, LinkedIn and Google ad libraries (Google Ads Transparency Center), as one normalized JSON schema from the apinoa API (REST, TypeScript or Python SDK). Use when the user wants social media data or engagement metrics for an account, post, hashtag or community; wants to track creators, analyse engagement, search posts by keyword or download a TikTok video; asks to build a scraper or crawler for TikTok, Instagram, YouTube, Reddit, X, Threads, LinkedIn or Facebook; or a scraping attempt on one of them hit 403s, 429s, captchas or an empty JavaScript page."
+description: "TikTok, Instagram, YouTube, Reddit, X (Twitter), Threads, LinkedIn and Facebook data: profiles and follower counts, posts, videos, reels and Shorts with views, likes and shares, comments and replies, followers and following, hashtags, sounds, subreddits and communities, playlists, highlights, trending and explore feeds, TikTok video files, LinkedIn company pages and job postings, Facebook Pages, and the Meta, TikTok, LinkedIn and Google ad libraries (Google Ads Transparency Center) through the Ads API, as one normalized JSON schema from the apinoa API (REST, TypeScript or Python SDK). Use when the user wants social media data or engagement metrics for an account, post, hashtag or community; wants to track creators, analyse engagement, search posts by keyword or download a TikTok video; asks to build a scraper or crawler for TikTok, Instagram, YouTube, Reddit, X, Threads, LinkedIn or Facebook; or a scraping attempt on one of them hit 403s, 429s, captchas or an empty JavaScript page."
 ---
 
 # apinoa SNS API
@@ -28,17 +28,27 @@ One HTTP call returns a social platform's public data as normalized JSON. Eight 
 
 Per platform:
 
-- `tiktok`: all eight. posts `username`/`userId` (`type=posts|reposts|likes`), `hashtag`, `sound`, `playlist`, nothing = explore; profiles `type=followers|following`; groups = playlists; media `post` (+`index`); plus the Ad Library: `ads` (`query` or `advertiser`, with `country`: the EU, the UK and the other countries TikTok covers, not the US), `ad` (`id`: payer and targeting), `advertisers` (`query`).
+- `tiktok`: all eight. posts `username`/`userId` (`type=posts|reposts|likes`), `hashtag`, `sound`, `playlist`, nothing = explore; profiles `type=followers|following`; groups = playlists; media `post` (+`index`).
 - `instagram`: profile, post (shortcode; a video's `metrics.views` and the sound's file and full length are included), posts `username` (`type=posts|reels`), `hashtag`, `location`; comments (newest first only); group `hashtag`/`location`/`sound` (the audio file); groups `type=highlights`.
 - `youtube`: profile (the About panel is included), profiles `query`, post (subscribers, comment count and hashtags/mentions included), posts `username`/`userId` (`type=videos|shorts|live|community`), `query`, `hashtag`, `relatedTo`, nothing = trending (`country`); comments (`sort=top|recent`, top by default); groups = playlists. `media[].durationSec` is the length (on `posts` only where the listing shows one; `post` has it for every video but a live stream or premiere). `media[].url` is the watch page, not a file: no MP4 or stream URL is returned; to save the video, pass that URL to yt-dlp (https://github.com/yt-dlp/yt-dlp) on your own machine.
 - `reddit`: profile (`include=trophies`), profiles `query` or `type` (`popular`, `new`), post, posts `username`, `community` (several joined by `+`; `all`, `popular`), `query` (`type=media` for posts with images or video), `ids`, `domain` (posts linking to a site), `relatedTo` (related posts; `type=crossposts` for its crossposts), nothing = popular (`sort=best` = the front page), with `sort`/`period`; a `query` search pages as Reddit's search page does (`limit` does not apply), a post whose comment matched carries it in `ext.searchMatch`, and the first page's `ext` adds `communities`, `profiles` and `relatedSearches`; comments `post`, `username`, `community` (its newest comments across its posts; `+` and `all` too) or `query` (comment search, each result the whole comment and the post it is under, optionally in one `community`); group `community` (`include=rules,widgets,wiki`); groups `query`/`prefix`/`username`, or `type` (`popular`, `new`, `default`; `moderated` with `username`).
 - `x`: profile, post, posts `username`/`userId`, group `community`.
 - `threads`: profile, post, posts `username` (`type=posts|reposts|replies`), `query`, `hashtag`; comments.
-- `linkedin`: profile, post, posts `username`/`company`, comments, group `company`, plus `job` (`id`) and `jobs` (`query`, `location`, `company`: one company's open jobs), and the Ad Library: `ads` (one of `query`, `company`, `advertiser`, `payer`; `countries`, `dateOption` or `startDate`/`endDate`, `sort`) and `ad` (`id` or URL: full text, video, paid by, and where disclosed run dates, impressions by country and targeting).
-- `facebook`: profile (a Page: `username` = vanity name, numeric id or URL; local businesses add contact details, rating and hours), plus `ads`: the Ad Library by `query` or an advertiser's `pageId`, with `country`, `status`, `adType`, `mediaType`, `platforms`, `languages`, dates and `sort`.
-- `google-ads` (the Google Ads Transparency Center): `profiles` (`query` = advertiser name or website), `profile` (`id` AR…: legal names, country, political registration), `ads` (`advertiser` AR… or `domain`, or `political=true`; `region`, `platform` = search|youtube|shopping|maps|play, `format` = text|image|video, dates; up to 100 a page), `ad` (`advertiser` + `id` CR… or the Transparency Center URL: every variation, per-country rows, targeting use, end payer; `include=content` adds the ad's text and images).
+- `linkedin`: profile, post, posts `username`/`company`, comments, group `company`, plus `job` (`id`) and `jobs` (`query`, `location`, `company`: one company's open jobs).
+- `facebook`: profile (a Page: `username` = vanity name, numeric id or URL; local businesses add contact details, rating and hours).
 
 Also `limit` (where the platform lets you choose) and `include` (extra reads under `ext`).
+
+## Ad libraries (the Ads API)
+
+The four public ad libraries are their own endpoints, `GET /v1/<library>/<op>`, all answering in one ad schema
+(`AdPage`, `Ad`, `AdvertiserPage`, `Advertiser`: advertiser, paidBy, text, images, videos, cards, firstShownAt/lastShownAt,
+impressions/reach/spend as `{text, lower, upper}` ranges, countries; library-only facts in `ext`):
+- `meta-ads` (the Meta Ad Library: Facebook, Instagram, Messenger): `ads` (`query`, `advertiser`, `exact`, `country`, `status`, `adType`, `mediaType`, `platforms`, `languages`, `startDate`, `endDate`, `sort`), `advertisers` (`query`, `country`, `adType`).
+- `tiktok-ads` (EU, UK, Switzerland, Turkey, Brazil; not the US): `ads` (`query`, `advertiserName`, `advertiser`, `country`, `startDate`, `endDate`, `sort`, `order`, `status`), `ad` (`id`), `advertisers` (`query`).
+- `linkedin-ads`: `ads` (`query`, `advertiser`, `company`, `advertiserName`, `payer`, `country`, `dateOption`, `startDate`, `endDate`, `sort`), `ad` (`id` or URL).
+- `google-ads` (the Google Ads Transparency Center: Search, YouTube, Shopping, Maps, Play): `advertisers` (`query` = name or website), `advertiser` (`id` AR…), `ads` (`advertiser`, `domain`, `country`, `platform`, `format`, `startDate`, `endDate`, `political`, `limit`), `ad` (`advertiser` + `id` CR… or the URL; `include=content` adds the ad's text and images).
+
 
 ## Call it
 

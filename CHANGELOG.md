@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.25
+
+- `apinoa-social`: the ad libraries moved to the Ads API, with endpoints of their own (`meta-ads`, `tiktok-ads`, `linkedin-ads`, `google-ads`) and one ad schema. `facebook/ads`, `tiktok/ads|ad|advertisers` and `linkedin/ads|ad` are gone; `google-ads/profiles|profile` are now `advertisers|advertiser`.
+
 ## 0.1.24
 
 - `apinoa-social`: the ad libraries of TikTok (`ads`, `ad`, `advertisers`), LinkedIn (`ads`, `ad`) and the Google Ads Transparency Center (`google-ads`: `profiles`, `profile`, `ads`, `ad`), beside Meta's.
