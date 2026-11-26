@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.27
+
+- `apinoa-serp`: Google place `reviews`, five per order (`relevant`, `newest`, `highest`, `lowest`).
+
 ## 0.1.26
 
 - `apinoa-answers`: `near` asks Google AI Overviews, Google AI Mode, ChatGPT, Gemini and Meta AI from a city or state; the answer names it in `ext.location`. New error `LOCATION_UNAVAILABLE`.
