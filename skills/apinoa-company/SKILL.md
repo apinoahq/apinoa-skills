@@ -52,7 +52,10 @@ For each domain in a list, call `technologies` and keep the rows whose `technolo
 ## Errors and price
 
 - `404 NOT_FOUND`: the domain does not resolve. `400 INVALID_PARAMS`: not a public site (an IP, a port, a private name). `429`: retry after `Retry-After`. `502`/`503`: retry with backoff. `402 INSUFFICIENT_BALANCE`: top up; do not retry. Failed calls are not billed.
-- $0.001 per domain (one unit). The rate steps down as a UTC day's volume grows (https://apinoa.com/pricing).
+<!-- pricing:start -->
+1 credit per unit. Plans: https://apinoa.com/pricing
+<!-- pricing:end -->
+- One domain is one unit.
 
 ## More
 

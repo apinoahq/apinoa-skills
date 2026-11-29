@@ -67,7 +67,10 @@ open("translated.jpg", "wb").write(translated)
 
 - `400 BAD_REQUEST` (empty body, bad parameter), `413 PAYLOAD_TOO_LARGE` (over 20 MB), `413 IMAGE_TOO_LARGE` (over 8192 px), `415 UNSUPPORTED_MEDIA_TYPE` (send raw image bytes), `422 INVALID_IMAGE`, `422 UNSUPPORTED_IMAGE_FORMAT`, `FONT_NOT_FOUND` / `FONT_GLYPH_COVERAGE` (a `user/<id>` font that is not yours, or lacks the target script), `402 INSUFFICIENT_BALANCE` (top up, do not retry).
 - Retry `502` (`UPSTREAM_ERROR`, `RENDER_FAILED`, `TRANSLATION_FAILED`) and `503` with backoff. A failed call is not billed.
-- $0.003 per unit for `translate`: an image is usually one unit, and a tall image can count as more. `supported-fonts` is free. The rate steps down as a UTC day's volume grows (https://apinoa.com/pricing).
+<!-- pricing:start -->
+3 credits per unit. Plans: https://apinoa.com/pricing
+<!-- pricing:end -->
+- `translate`: an image is usually one unit, and a tall image can count as more. `supported-fonts` is free.
 
 ## More
 

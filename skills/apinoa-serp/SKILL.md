@@ -73,7 +73,10 @@ places = client.naver.places(q="강남역 카페")  # google-trends -> client.go
 
 - `limit` reads several pages in one call; or pass the returned `cursor` alone; no `cursor` = last page.
 - `outcome: "noResults"` is an answer. `404 NOT_FOUND` (place, app), `404 PRODUCT_NOT_FOUND`, `404 REVIEWS_NOT_FOUND`, `400 INVALID_PARAMS`, `402 INSUFFICIENT_BALANCE` (top up; do not retry). Retry `429` after `Retry-After`, `502`/`503` with backoff. Failed calls are not billed.
-- $0.0012 per unit (most calls are one unit; the catalog's `cost` gives each operation's units). `limit` beyond one page costs one unit per page; Google Shopping `include=offers` and Trends `include=articles` add units. The rate steps down as a UTC day's volume grows (https://apinoa.com/pricing).
+<!-- pricing:start -->
+1 credit per unit. Plans: https://apinoa.com/pricing
+<!-- pricing:end -->
+- Most calls are one unit; the catalog's `cost` gives each operation's units. `limit` beyond one page costs one unit per page; Google Shopping `include=offers` and Trends `include=articles` add units.
 
 ## More
 

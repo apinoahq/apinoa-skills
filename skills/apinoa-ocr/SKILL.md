@@ -1,6 +1,6 @@
 ---
 name: apinoa-ocr
-description: "OCR API for images: reads the text in product photos, detail-page images, banners, labels, price tags, screenshots and other pictures, and returns every text region with its text, confidence, bounding box and polygon (plus the text and background colours, font weight and whether it sits on a badge). Reads Chinese (Simplified and Traditional), Japanese, English and other Latin-script languages; can keep only one language's text. One credit ($0.001) per image. From the apinoa API (REST, TypeScript or Python SDK, MCP tool read_image_text). Use when the user wants to extract or read the text in an image, OCR images in bulk, pull the Chinese or Japanese text out of supplier product images, find where text sits in an image, or build an OCR step into a pipeline."
+description: "OCR API for images: reads the text in product photos, detail-page images, banners, labels, price tags, screenshots and other pictures, and returns every text region with its text, confidence, bounding box and polygon (plus the text and background colours, font weight and whether it sits on a badge). Reads Chinese (Simplified and Traditional), Japanese, English and other Latin-script languages; can keep only one language's text. One unit per image. From the apinoa API (REST, TypeScript or Python SDK, MCP tool read_image_text). Use when the user wants to extract or read the text in an image, OCR images in bulk, pull the Chinese or Japanese text out of supplier product images, find where text sits in an image, or build an OCR step into a pipeline."
 ---
 
 # apinoa OCR API
@@ -50,7 +50,10 @@ for r in result.data.regions:
 ## Errors and price
 
 - `400 BAD_REQUEST` (empty body, unknown `language`), `413 PAYLOAD_TOO_LARGE` (over 20 MB), `413 IMAGE_TOO_LARGE` (over 8192 px), `415 UNSUPPORTED_MEDIA_TYPE` (send raw image bytes), `422 INVALID_IMAGE`, `402 INSUFFICIENT_BALANCE` (top up, do not retry). Retry `502`/`503` with backoff. A failed call is not billed.
-- One credit ($0.001) per image at the base rate, stepping down as a UTC day's volume grows (https://apinoa.com/pricing). An image whose long side is 2.5 times its short side or more is read in sections of twice its short side, one credit each: 750 x 3,000 px is 2 credits, 750 x 10,000 px is 7.
+<!-- pricing:start -->
+1 credit per unit. Plans: https://apinoa.com/pricing
+<!-- pricing:end -->
+- One image is one unit. An image whose long side is 2.5 times its short side or more is read in sections of twice its short side, one unit each: 750 x 3,000 px is 2 units, 750 x 10,000 px is 7.
 
 ## More
 

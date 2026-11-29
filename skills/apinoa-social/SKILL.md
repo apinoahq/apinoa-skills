@@ -86,7 +86,10 @@ res = client.youtube.posts(username="@mkbhd", type="shorts")  # snake_case: user
 
 - Next page: the same operation with `cursor` alone; no `cursor` = last page.
 - `404 NOT_FOUND` (missing, private, deleted or age-restricted), `400 INVALID_PARAMS`/`INVALID_CURSOR`, `400 VIDEO_TOO_LARGE` (over 64 MB), `402 INSUFFICIENT_BALANCE` (top up; do not retry). Retry `429` after `Retry-After`, `502`/`503` with backoff. Failed calls are not billed.
-- $0.001 per unit (most calls are one unit; the catalog's `cost` gives each operation's units). TikTok `media` is 2; Reddit's `include=rules`, `widgets`, `wiki` and `trophies` add one each. The rate steps down as a UTC day's volume grows (https://apinoa.com/pricing).
+<!-- pricing:start -->
+1 credit per unit. Plans: https://apinoa.com/pricing
+<!-- pricing:end -->
+- Most calls are one unit; the catalog's `cost` gives each operation's units. TikTok `media` is 2; Reddit's `include=rules`, `widgets`, `wiki` and `trophies` add one each.
 
 ## More
 

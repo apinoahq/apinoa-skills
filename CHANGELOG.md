@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.29
+
+- Every skill states prices in credits per unit, with a link to the plans, instead of a dollar rate per unit.
+
 ## 0.1.28
 
 - `apinoa-social`: Xiaohongshu (RedNote): `profile`, `post` and `posts` (the explore feed).

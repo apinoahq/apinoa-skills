@@ -87,7 +87,10 @@ Run a fixed prompt set per engine and country on a schedule. Per answer, record 
 ## Errors and price
 
 - `502 UPSTREAM_TIMEOUT` (engine did not answer in time) and other `502`/`503`: retry with backoff. `429`: retry after `Retry-After`. `402 INSUFFICIENT_BALANCE`: top up; do not retry. Failed calls are not billed.
-- $0.0012 per unit; one answer is one unit (the catalog's `cost` gives each operation's units). The rate steps down as a UTC day's volume grows (https://apinoa.com/pricing).
+<!-- pricing:start -->
+1.5 credits per unit. Plans: https://apinoa.com/pricing
+<!-- pricing:end -->
+- One answer is one unit (the catalog's `cost` gives each operation's units).
 - Google search results carry the same `Answer` as an `aiOverview` item: see the `apinoa-serp` skill.
 
 ## More

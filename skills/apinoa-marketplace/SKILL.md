@@ -72,7 +72,10 @@ Methods mirror the URL: `image-search` is `imageSearch` (TS), `image_search` (Py
 
 - Next page: `page=N+1`, or the returned `cursor` alone; no `cursor` = last page.
 - `400 INVALID_PARAMS`, `400 CATEGORY_NOT_BROWSABLE` (browse a child from `categories`), `404 PRODUCT_NOT_FOUND`, `402 INSUFFICIENT_BALANCE` (top up; do not retry). Retry `429` after `Retry-After`, `502`/`503` with backoff. Failed calls are not billed.
-- $0.001 per unit (most calls are one unit; the catalog's `cost` gives each operation's units). Amazon `product` is 2 (more with `include=offers`); Amazon `brands`/`facets` make a search 2; AliExpress `include=shipping` makes `product` 2. The rate steps down as a UTC day's volume grows (https://apinoa.com/pricing).
+<!-- pricing:start -->
+1 credit per unit. Plans: https://apinoa.com/pricing
+<!-- pricing:end -->
+- Most calls are one unit; the catalog's `cost` gives each operation's units. Amazon `product` is 2 (more with `include=offers`); Amazon `brands`/`facets` make a search 2; AliExpress `include=shipping` makes `product` 2.
 
 ## Gotchas
 
